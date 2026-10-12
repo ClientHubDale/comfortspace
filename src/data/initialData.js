@@ -167,7 +167,7 @@ export const INITIAL_DATA = {
       name: "HARDCASTLE RESTAURANTS PVT. LTD.",
       tagline: "Master Franchisee of McDonald's (West & South India)",
       type: "QSR / High Street / Drive-Thru",
-      scope: "22+ Projects Handled (17 Handed Over + 5 Ongoing)",
+      scope: "29 New Stores Built + 2 Renovations",
       highlight: "National QSR Partner",
       logoText: "McDonald's",
       logoBadge: "West & South India"
@@ -339,9 +339,15 @@ export const INITIAL_DATA = {
       type: "Artisanal Casual Dining",
       status: "Handed Over",
       year: "2023",
-      image: "assets/images/mcd-hyd-dining-rings.jpg",
+      image: "assets/images/si-nonnas-1.jpg",
       gallery: [
-        "assets/images/mcd-hyd-dining-rings.jpg"
+        "assets/images/si-nonnas-1.jpg",
+        "assets/images/si-nonnas-2.jpg",
+        "assets/images/si-nonnas-3.jpg",
+        "assets/images/si-nonnas-4.jpg",
+        "assets/images/si-nonnas-5.jpg",
+        "assets/images/si-nonnas-6.jpg",
+        "assets/images/si-nonnas-7.jpg"
       ],
       description: "Warm, authentic Neapolitan dining ambiance built with rustic brick finishes, open-kitchen mosaic wood-fired oven housing, bespoke dining tables, and high-efficiency kitchen exhaust systems.",
       scope: ["Turnkey Interior Fit-out", "Bespoke Dining Joinery", "Open Kitchen Exhaust & Fire Safety", "Plumbing & Gas Lines"],
@@ -368,25 +374,38 @@ export const INITIAL_DATA = {
     }
   ],
 
+  // New McDonald's stores built in the last two years, as listed by the client
+  // (two renovation projects are not included). Type is blank where it was not given.
   mcdonaldsHandedOver: [
-    { sl: 1, site: "Hyderabad High Street Flagship", type: "High Street & McCafe", state: "Telangana" },
-    { sl: 2, site: "Doddabalapur", type: "Drive Thru", state: "Karnataka" },
-    { sl: 3, site: "Bagalur", type: "Drive Thru", state: "Karnataka" },
-    { sl: 4, site: "Ibharimpatnam", type: "Drive Thru", state: "Andhra Pradesh" },
-    { sl: 5, site: "Budigere", type: "Drive Thru", state: "Karnataka" },
-    { sl: 6, site: "Madhurawada, Vizag", type: "High Street", state: "Andhra Pradesh" },
-    { sl: 7, site: "Mettupalayam", type: "Drive Thru", state: "Tamil Nadu" },
+    { sl: 1, site: "Doddaballapur Road, Bangalore", type: "Drive Thru", state: "Karnataka" },
+    { sl: 2, site: "Bagalur, Bangalore", type: "Drive Thru", state: "Karnataka" },
+    { sl: 3, site: "Ibrahimpatnam, Vijayawada", type: "Drive Thru", state: "Andhra Pradesh" },
+    { sl: 4, site: "Budigere, Bangalore", type: "Drive Thru", state: "Karnataka" },
+    { sl: 5, site: "Madhurawada, Visakhapatnam", type: "High Street", state: "Andhra Pradesh" },
+    { sl: 6, site: "Mettupalayam, Coimbatore", type: "Drive Thru", state: "Tamil Nadu" },
+    { sl: 7, site: "Ananth Nagar, Bangalore", type: "High Street", state: "Karnataka" },
     { sl: 8, site: "Aparna Mall, Hyderabad", type: "Food Court", state: "Telangana" },
-    { sl: 9, site: "Ananthnagar, Electronic City", type: "High Street", state: "Karnataka" },
-    { sl: 10, site: "Devanahalli", type: "Drive Thru", state: "Karnataka" },
-    { sl: 11, site: "Phoenix Avance, Hyd LUNA", type: "Corporate Campus", state: "Telangana" },
-    { sl: 12, site: "MVP Colony, Vizag", type: "High Street", state: "Andhra Pradesh" },
-    { sl: 13, site: "Rajamundry", type: "Drive Thru", state: "Andhra Pradesh" },
-    { sl: 14, site: "Suratkhal", type: "Drive Thru", state: "Karnataka" },
-    { sl: 15, site: "Udupi", type: "Drive Thru", state: "Karnataka" },
-    { sl: 16, site: "Madgaon", type: "High Street", state: "Goa" },
-    { sl: 17, site: "Nexus Mall, Koramangala", type: "Food Court", state: "Karnataka" },
-    { sl: 18, site: "Dombivli", type: "High Street", state: "Maharashtra" }
+    { sl: 9, site: "Devanahalli, Bangalore", type: "Drive Thru", state: "Karnataka" },
+    { sl: 10, site: "Phoenix Avance, Hitec City, Hyderabad", type: "Corporate Campus", state: "Telangana" },
+    { sl: 11, site: "MVP Colony, Visakhapatnam", type: "High Street", state: "Andhra Pradesh" },
+    { sl: 12, site: "Rajahmundry", type: "Drive Thru", state: "Andhra Pradesh" },
+    { sl: 13, site: "Surathkal", type: "Drive Thru", state: "Karnataka" },
+    { sl: 14, site: "Udupi", type: "Drive Thru", state: "Karnataka" },
+    { sl: 15, site: "Madgaon", type: "High Street", state: "Goa" },
+    { sl: 16, site: "Lodha Signet, Dombivli, Mumbai", type: "High Street", state: "Maharashtra" },
+    { sl: 17, site: "Nexus Mall, Bangalore", type: "Food Court", state: "Karnataka" },
+    { sl: 18, site: "VR Mall, Bangalore", type: "", state: "Karnataka" },
+    { sl: 19, site: "Sita Burdi, Nagpur", type: "", state: "Maharashtra" },
+    { sl: 20, site: "Raipur", type: "", state: "Chhattisgarh" },
+    { sl: 21, site: "Poicha", type: "", state: "Gujarat" },
+    { sl: 22, site: "Mankwa", type: "", state: "Gujarat" },
+    { sl: 23, site: "Indore Scheme 140, Indore", type: "", state: "Madhya Pradesh" },
+    { sl: 24, site: "Pratap Nagar, Nagpur", type: "", state: "Maharashtra" },
+    { sl: 25, site: "GIFT City, Ahmedabad", type: "Ultra-Premium Store", state: "Gujarat" },
+    { sl: 26, site: "Wagle Estate, Thane", type: "", state: "Maharashtra" },
+    { sl: 27, site: "Ghodbunder Road, Thane", type: "", state: "Maharashtra" },
+    { sl: 28, site: "Indore Scheme 78, Indore", type: "", state: "Madhya Pradesh" },
+    { sl: 29, site: "Kanakapura Road, Bangalore", type: "", state: "Karnataka" }
   ],
 
   ongoingProjects: [

@@ -242,7 +242,7 @@ const HomePage = ({ services: serviceList, onSelectTab, onOpenStoryModal, onOpen
             </div>
             <div className="csx-stat">
               <div className="csx-stat-num">
-                <CountUp end={22} suffix="+" />
+                <CountUp end={29} suffix="+" />
               </div>
               <div className="csx-stat-label">McDonald's Outlets</div>
             </div>

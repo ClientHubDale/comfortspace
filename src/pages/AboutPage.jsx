@@ -18,7 +18,7 @@ const HERO_MOSAIC = [
 const BIG_NUMBERS = [
   { end: 20, suffix: '+', label: 'Years of consistent performance' },
   { end: 200, suffix: '+', label: 'Commercial projects delivered' },
-  { end: 22, suffix: '+', label: "McDonald's outlets built" },
+  { end: 29, suffix: '+', label: "McDonald's outlets built" },
   { end: 100, suffix: '+', label: 'In-house specialists' },
 ];
 
@@ -110,7 +110,7 @@ const MILESTONES = [
   },
   {
     year: 'Now',
-    title: "22+ McDonald's sites & counting",
+    title: "29 McDonald's stores & counting",
     desc: 'Simultaneous multi-state turnkey builds across Gujarat, Maharashtra, Chhattisgarh and Karnataka with a 100-strong specialist squad.',
     icon: 'fa-rocket',
   },

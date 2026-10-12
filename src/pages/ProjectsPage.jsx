@@ -96,7 +96,8 @@ const ProjectsPage = ({ projects, onOpenProjectModal, onSelectTab, selectedCateg
     }, {})
   ).sort((a, b) => b[1].length - a[1].length);
   const typeCounts = Object.entries(
-    mcd.reduce((acc, m) => ({ ...acc, [m.type]: (acc[m.type] || 0) + 1 }), {})
+    // stores without a known format are left out of the format counts
+    mcd.filter((m) => m.type).reduce((acc, m) => ({ ...acc, [m.type]: (acc[m.type] || 0) + 1 }), {})
   ).sort((a, b) => b[1] - a[1]);
 
   return (
@@ -131,7 +132,7 @@ const ProjectsPage = ({ projects, onOpenProjectModal, onSelectTab, selectedCateg
                 <span>Projects completed</span>
               </div>
               <div>
-                <strong>22+</strong>
+                <strong>29+</strong>
                 <span>McDonald&apos;s outlets</span>
               </div>
               <div>
@@ -354,7 +355,7 @@ const ProjectsPage = ({ projects, onOpenProjectModal, onSelectTab, selectedCateg
                     {sites.map((s) => (
                       <li key={s.sl}>
                         <span>{s.site}</span>
-                        <small>{s.type}</small>
+                        {s.type && <small>{s.type}</small>}
                       </li>
                     ))}
                   </ul>
