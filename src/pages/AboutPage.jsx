@@ -32,7 +32,7 @@ const PURPOSE = [
     icon: 'fa-bullseye',
     img: '/assets/images/mcd-hyd-mccafe-bar.jpg',
     title: 'Deliver spaces that work as hard as the brands inside them',
-    text: 'To deliver structurally sound, aesthetically superior commercial spaces — on time, on budget and with single-point accountability from bare shell to handover.',
+    text: 'At Comfort Space, we bring design intent, engineering precision, and execution discipline together to transform ambition into enduring reality. We approach every undertaking with the conviction that excellence must be engineered, integrity must be practised, and responsibility must be demonstrated. Through considered decisions, uncompromising professional standards, transparent relationships, and respect for every individual, we seek to create value that extends beyond the boundaries of a project. Our mission is not simply to deliver what is promised, but to honour the responsibility behind the promise — ensuring that what we create serves its purpose, earns its place, and stands as evidence of the principles by which it was built.',
     points: ['Single contract, single team', 'Fixed timelines with SLA governance', 'Zero-snag handover'],
   },
   {
@@ -41,7 +41,7 @@ const PURPOSE = [
     icon: 'fa-eye',
     img: '/assets/images/cs-hq-about.jpg',
     title: "India's most trusted turnkey partner for commercial brands",
-    text: 'To be the first call for QSR, banking, corporate and hospitality brands expanding across India — known for precision engineering and sustainable built environments.',
+    text: 'To redefine the meaning of excellence in the built environment by creating spaces of enduring relevance, advancing the discipline of construction, and establishing a legacy where professional mastery and moral integrity are inseparable. We aspire to become a name whose value is measured not merely by the landmarks we create, but by the standards we establish, the trust we preserve, and the generations we inspire.',
     points: ['Pan-India multi-site execution', 'IGBC-led green practices', 'Long-term brand partnerships'],
   },
   {
@@ -86,14 +86,8 @@ const MILESTONES = [
   },
   {
     year: '2010',
-    title: "McDonald's partnership begins",
-    desc: 'First major QSR turnkey contract with Hardcastle Restaurants Pvt. Ltd. — the landmark Hyderabad flagship high street outlet with McCafe.',
-    icon: 'fa-handshake',
-  },
-  {
-    year: '2014',
-    title: 'Banking & corporate expansion',
-    desc: "Tata Capital's Mysore Regional Office & Training Centre takes us into high-specification corporate banking with structured cabling and MEP.",
+    title: 'QSR & banking expansion',
+    desc: "First major QSR turnkey contract with Hardcastle Restaurants Pvt. Ltd. — the landmark Hyderabad flagship outlet with McCafe — alongside Corporate Banking Infrastructure with in-house designing & execution: regional offices, branches, currency chests, MFB and staff training centres.",
     icon: 'fa-landmark',
   },
   {
@@ -103,15 +97,15 @@ const MILESTONES = [
     icon: 'fa-leaf',
   },
   {
-    year: '2022',
+    year: '2023',
     title: 'Rebranded to Comfort Space Designs Pvt. Ltd.',
     desc: 'Restructured and rebranded to reflect two decades of growth across 20+ states and 450+ completed projects.',
     icon: 'fa-arrow-up-right-dots',
   },
   {
     year: 'Now',
-    title: '450+ turnkey spaces & counting',
-    desc: 'Simultaneous multi-state turnkey builds across 20+ states with a 100-strong specialist squad.',
+    title: '30+ QSR stores & counting',
+    desc: '30+ QSR stores completed, including top-notch, exquisite international-standard ones, alongside TLC regional offices, staff training centres and MFB. With a 100-strong specialist squad, upcoming projects will scale our growth to new heights.',
     icon: 'fa-rocket',
   },
 ];
