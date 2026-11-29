@@ -3484,7 +3484,7 @@
 
           .csx-stats-bar {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             background: #E9E9E7;
             border: 1px solid var(--csx-line);
             border-radius: var(--csx-radius-xl);
@@ -4672,29 +4672,35 @@
                   bottom: -18px;
                 }
 
-                /* 2x2 with a full cross divider: verticals on the left column,
-     horizontals under the top row */
                 .csx-stats-bar {
-                  grid-template-columns: repeat(2, 1fr);
+                  grid-template-columns: repeat(3, 1fr);
                   gap: 0;
                   padding: 1.5rem 0.75rem;
                 }
 
                 .csx-stat {
                   padding: 1.75rem 0.85rem;
-                  text-align: left;
-                }
-
-                .csx-stat:nth-child(2n) {
-                  border-right: none;
-                }
-
-                .csx-stat:nth-child(-n + 2) {
-                  border-bottom: 1px solid rgba(30, 37, 56, 0.1);
+                  text-align: center;
+                  border-right: 1px solid rgba(30, 37, 56, 0.1);
+                  border-bottom: none;
                 }
 
                 .csx-stat:last-child {
                   border-right: none;
+                }
+
+                @media (max-width: 600px) {
+                  .csx-stats-bar {
+                    grid-template-columns: 1fr;
+                  }
+                  .csx-stat {
+                    border-right: none;
+                    border-bottom: 1px solid rgba(30, 37, 56, 0.1);
+                    text-align: left;
+                  }
+                  .csx-stat:last-child {
+                    border-bottom: none;
+                  }
                 }
 
                 .csx-stat-label {

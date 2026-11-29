@@ -2,6 +2,8 @@ import React from 'react';
 import { INITIAL_DATA } from '../../data/initialData';
 
 const company = INITIAL_DATA.company;
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+const PDF_URL = `${API_BASE_URL}/company-pdf/file`;
 
 const Footer = ({ onSelectTab }) => {
   return (
@@ -22,7 +24,7 @@ const Footer = ({ onSelectTab }) => {
               </div>
             </div>
             <p style={{ fontSize: '0.875rem', lineHeight: 1.7, color: '#64748B', marginBottom: '1.5rem' }}>
-              With over 20 years of proven performance, we are a leading commercial interior fit-out, turnkey design &amp; build, and civil infrastructure firm headquartered in Bangalore with active operations across 7 states.
+              With over 20 years of proven performance, we are a leading commercial interior fit-out, turnkey design &amp; build, and civil infrastructure firm headquartered in Bangalore with active operations across 20+ states.
             </p>
             <span className="igbc-seal-pill">
               <i className="fa-solid fa-leaf"></i> Indian Green Building Council (IGBC) Founding Member
@@ -49,6 +51,16 @@ const Footer = ({ onSelectTab }) => {
               </li>
               <li>
                 <a href="#contact" onClick={(e) => { e.preventDefault(); onSelectTab('contact'); }}>Project Inquiry</a>
+              </li>
+              <li>
+                <a
+                  href="/brochure.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                >
+                  <i className="fa-solid fa-file-pdf" style={{ color: 'var(--brand-orange)' }}></i> Corporate Brochure (Print / PDF)
+                </a>
               </li>
             </ul>
           </div>
@@ -96,7 +108,30 @@ const Footer = ({ onSelectTab }) => {
                 projects@comfortspace.com
               </a>
             </p>
-            <div style={{ marginTop: '1.5rem' }}>
+            <div style={{ marginTop: '1.25rem' }}>
+              <a
+                href={PDF_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  fontSize: '0.85rem',
+                  fontWeight: 600,
+                  padding: '0.55rem 1rem',
+                  borderRadius: '8px',
+                  background: 'var(--brand-navy, #1e293b)',
+                  color: '#ffffff',
+                  textDecoration: 'none',
+                  border: '1px solid rgba(255, 255, 255, 0.15)',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
+                }}
+              >
+                <i className="fa-solid fa-file-pdf" style={{ color: 'var(--brand-orange)' }}></i>
+                <span>Company Brochure PDF</span>
+                <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: '0.75rem', opacity: 0.8 }}></i>
+              </a>
             </div>
           </div>
 
@@ -106,7 +141,15 @@ const Footer = ({ onSelectTab }) => {
           <div>
             &copy; {new Date().getFullYear()} Comfort Space Designs Pvt. Ltd. (Formerly Shivashakthi Comforts). All Rights Reserved.
           </div>
-          <div style={{ display: 'flex', gap: '1.5rem' }}>
+          <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <a
+              href={PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'inherit', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+            >
+              <i className="fa-solid fa-file-pdf" style={{ color: 'var(--brand-orange)' }}></i> Company Profile PDF
+            </a>
             <span>Privacy Policy</span>
             <span>Terms of Execution</span>
             <span>IGBC Green Policy</span>

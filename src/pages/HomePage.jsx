@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { INITIAL_DATA } from '../data/initialData';
 import useScrollReveal from '../hooks/useScrollReveal';
-import useStageSequence from '../hooks/useStageSequence';
 import CountUp from '../components/common/CountUp';
 import { assetSrc } from '../utils/assetSrc';
 import { firstSentence, flagshipShots as shotsOf, pickFlagship } from '../utils/projectMedia';
@@ -29,19 +28,7 @@ const CLIENT_LOGOS = {
 const HomePage = ({ services: serviceList, onSelectTab, onOpenStoryModal, onOpenProjectModal, projects }) => {
   const heroImgRef = useRef(null);
   const showreelRef = useRef(null);
-  const stageRailRef = useRef(null);
-  const turnkeySteps = INITIAL_DATA.turnkeySteps;
-
-  const {
-    sectionRef: stageSectionRef,
-    revealed: revealedStages,
-    activeIndex: selectedTurnkeyStep,
-    setActiveIndex: setSelectedTurnkeyStep,
-    isPinned: stagesPinned,
-  } = useStageSequence(turnkeySteps.length);
-
   const featuredProjects = projects.filter((p) => p.featured);
-  const currentTurnkey = turnkeySteps[selectedTurnkeyStep];
   // the capability bento lays out four cards; keep the built-in set if fewer are published
   const services = serviceList?.length >= 4 ? serviceList : INITIAL_DATA.services;
 
@@ -98,23 +85,6 @@ const HomePage = ({ services: serviceList, onSelectTab, onOpenStoryModal, onOpen
     };
   }, []);
 
-  /* On phones the stage rail lies on its side, so the active stage has to be
-     scrolled into view or the sequence advances off-screen while the rail
-     still shows stage 01. */
-  useEffect(() => {
-    const rail = stageRailRef.current;
-    if (!rail) return;
-    if (rail.scrollWidth <= rail.clientWidth + 4) return; // vertical rail, nothing to do
-
-    const active = rail.children[selectedTurnkeyStep + 1]; // +1 skips the track element
-    if (!active) return;
-
-    const target = active.offsetLeft - (rail.clientWidth - active.offsetWidth) / 2;
-    rail.scrollTo({
-      left: Math.max(0, target),
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-    });
-  }, [selectedTurnkeyStep]);
 
   // the flagship case study is whichever project is marked flagship in the admin
   const flagship = pickFlagship(projects);
@@ -173,7 +143,7 @@ const HomePage = ({ services: serviceList, onSelectTab, onOpenStoryModal, onOpen
           {/* floating stat card — bottom left */}
           <div className="csx-hero-card csx-hero-card-left">
             <div className="csx-hero-card-num">
-              <CountUp end={200} suffix="+" />
+              <CountUp end={450} suffix="+" />
             </div>
             <div className="csx-hero-card-label">Projects Delivered</div>
             <a className="csx-hero-card-btn" href={`tel:${INITIAL_DATA.company.phone.replace(/\s/g, '')}`}>
@@ -236,19 +206,13 @@ const HomePage = ({ services: serviceList, onSelectTab, onOpenStoryModal, onOpen
             </div>
             <div className="csx-stat">
               <div className="csx-stat-num">
-                <CountUp end={200} suffix="+" />
+                <CountUp end={450} suffix="+" />
               </div>
               <div className="csx-stat-label">Projects Completed</div>
             </div>
             <div className="csx-stat">
               <div className="csx-stat-num">
-                <CountUp end={29} suffix="+" />
-              </div>
-              <div className="csx-stat-label">McDonald's Outlets</div>
-            </div>
-            <div className="csx-stat">
-              <div className="csx-stat-num">
-                <CountUp end={7} suffix="+" />
+                <CountUp end={20} suffix="+" />
               </div>
               <div className="csx-stat-label">States Covered</div>
             </div>
@@ -513,71 +477,7 @@ const HomePage = ({ services: serviceList, onSelectTab, onOpenStoryModal, onOpen
         </div>
       </section>
 
-      {/* ====================================================================
-          7. 7-STAGE TURNKEY FRAMEWORK
-          ==================================================================== */}
-      <section
-        ref={stageSectionRef}
-        className={`csx-section-tint csx-stage-scroller ${stagesPinned ? 'is-pinning' : ''}`}
-        style={{ '--csx-stage-count': turnkeySteps.length }}
-      >
-        <div className="csx-stage-sticky">
-          <div className="container">
-            <div className="csx-head-center" data-reveal>
-              <span className="csx-tag">Guaranteed Delivery</span>
-              <h2 className="csx-head-title csx-head-sm">Proprietary 7-Stage Turnkey Framework</h2>
-              <p className="csx-head-sub">
-                Built for institutional clients who demand zero timeline overruns, complete
-                transparency and flawless architectural precision.
-              </p>
-            </div>
 
-            <div className="csx-stage-wrap">
-              <div className="csx-stage-rail" ref={stageRailRef}>
-                <span className="csx-stage-track" aria-hidden="true">
-                  <span
-                    className="csx-stage-track-fill"
-                    style={{ height: `${(revealedStages / turnkeySteps.length) * 100}%` }}
-                  />
-                </span>
-
-                {turnkeySteps.map((step, idx) => (
-                  <button
-                    key={idx}
-                    className={`csx-stage-btn ${idx < revealedStages ? 'is-in' : ''} ${
-                      selectedTurnkeyStep === idx ? 'active' : ''
-                    }`}
-                    onClick={() => setSelectedTurnkeyStep(idx)}
-                  >
-                    <span className="csx-stage-num">{step.step}</span>
-                    <span className="csx-stage-title">{step.title}</span>
-                    <i className="fa-solid fa-chevron-right csx-stage-caret" aria-hidden="true"></i>
-                  </button>
-                ))}
-
-                <div className="csx-stage-counter" aria-hidden="true">
-                  <span className="csx-stage-counter-now">
-                    {String(Math.max(revealedStages, 1)).padStart(2, '0')}
-                  </span>
-                  <span className="csx-stage-counter-sep">/</span>
-                  <span className="csx-stage-counter-all">
-                    {String(turnkeySteps.length).padStart(2, '0')}
-                  </span>
-                </div>
-              </div>
-
-              <div className="csx-stage-panel" key={selectedTurnkeyStep}>
-                <span className="csx-stage-chip">Stage {currentTurnkey.step}</span>
-                <h3>{currentTurnkey.title}</h3>
-                <p>{currentTurnkey.description}</p>
-                <button className="csx-btn csx-btn-brand" onClick={() => onSelectTab('turnkey')}>
-                  Learn Turnkey Scope <i className="fa-solid fa-arrow-right"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ====================================================================
           8. FEATURED PROJECTS
@@ -589,7 +489,7 @@ const HomePage = ({ services: serviceList, onSelectTab, onOpenStoryModal, onOpen
               <span className="csx-tag">Portfolio Highlights</span>
               <h2 className="csx-head-title csx-head-sm">Featured project showcase</h2>
               <p className="csx-head-sub">
-                A curated glimpse into executions for McDonald's, MURO Restaurant, Tata Capital and AU
+                A curated glimpse into executions for MURO Restaurant, Tata Capital and AU
                 Small Finance Bank.
               </p>
             </div>
@@ -609,13 +509,6 @@ const HomePage = ({ services: serviceList, onSelectTab, onOpenStoryModal, onOpen
               >
                 <div className="csx-proj-media">
                   <img src={assetSrc(proj.image, 900)} alt={proj.title} loading="lazy" />
-                  <span
-                    className={`csx-proj-status ${
-                      proj.status.toLowerCase().includes('handed') ? 'done' : 'live'
-                    }`}
-                  >
-                    {proj.status}
-                  </span>
                 </div>
                 <div className="csx-proj-body">
                   <span className="csx-proj-cat">{proj.categoryLabel || proj.category}</span>
@@ -684,36 +577,7 @@ const HomePage = ({ services: serviceList, onSelectTab, onOpenStoryModal, onOpen
         </div>
       </section>
 
-      {/* ====================================================================
-          10. TESTIMONIALS
-          ==================================================================== */}
-      <section className="csx-section">
-        <div className="container">
-          <div className="csx-head-center" data-reveal>
-            <span className="csx-tag">Client Endorsements</span>
-            <h2 className="csx-head-title csx-head-sm">What our partners say</h2>
-          </div>
 
-          <div className="csx-quote-grid">
-            {INITIAL_DATA.testimonials.map((t, idx) => (
-              <figure
-                key={idx}
-                className="csx-quote"
-                data-reveal
-                style={{ '--reveal-delay': `${idx * 80}ms` }}
-              >
-                <i className="fa-solid fa-quote-right csx-quote-mark" aria-hidden="true"></i>
-                <div className="csx-quote-stars">★★★★★</div>
-                <blockquote>{t.quote}</blockquote>
-                <figcaption>
-                  <strong>{t.author}</strong>
-                  <span>{t.company}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ====================================================================
           11. CLOSING CTA BAND

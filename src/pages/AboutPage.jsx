@@ -17,8 +17,8 @@ const HERO_MOSAIC = [
 
 const BIG_NUMBERS = [
   { end: 20, suffix: '+', label: 'Years of consistent performance' },
-  { end: 200, suffix: '+', label: 'Commercial projects delivered' },
-  { end: 29, suffix: '+', label: "McDonald's outlets built" },
+  { end: 450, suffix: '+', label: 'Commercial projects delivered' },
+  { end: 20, suffix: '+', label: 'States covered across India' },
   { end: 100, suffix: '+', label: 'In-house specialists' },
 ];
 
@@ -59,7 +59,7 @@ const ADVANTAGES = [
   { title: 'Single-point accountability', text: 'Civil, MEP, carpentry and finishes under one contract — no finger-pointing.' },
   { title: 'In-house specialist squads', text: 'Resident engineers, PMC managers and safety officers on every site.' },
   { title: 'Design-to-execution under one roof', text: 'Concept, drawings, BOQ and build handled by the same team.' },
-  { title: 'Multi-state simultaneous delivery', text: 'Mobile crews running parallel sites across 7+ states.' },
+  { title: 'Multi-state simultaneous delivery', text: 'Mobile crews running parallel sites across 20+ states.' },
   { title: 'Brand-standard compliance', text: "Approved contractor for McDonald's and preferred vendor to Tata Capital." },
   { title: 'On-time, on-budget handover', text: 'Weekly progress reporting and SLA-governed schedules.' },
   { title: 'IGBC green practices', text: 'Low-VOC finishes, efficient MEP and water-conserving fixtures.' },
@@ -105,13 +105,13 @@ const MILESTONES = [
   {
     year: '2022',
     title: 'Rebranded to Comfort Space Designs Pvt. Ltd.',
-    desc: 'Restructured and rebranded to reflect two decades of growth across 7+ states and 200+ completed projects.',
+    desc: 'Restructured and rebranded to reflect two decades of growth across 20+ states and 450+ completed projects.',
     icon: 'fa-arrow-up-right-dots',
   },
   {
     year: 'Now',
-    title: "29 McDonald's stores & counting",
-    desc: 'Simultaneous multi-state turnkey builds across Gujarat, Maharashtra, Chhattisgarh and Karnataka with a 100-strong specialist squad.',
+    title: '450+ turnkey spaces & counting',
+    desc: 'Simultaneous multi-state turnkey builds across 20+ states with a 100-strong specialist squad.',
     icon: 'fa-rocket',
   },
 ];
@@ -685,7 +685,7 @@ const AboutPage = ({ onSelectTab }) => {
             />
             <div className="abx-hq-stats">
               <div>
-                <strong>7+</strong>
+                <strong>20+</strong>
                 <span>States</span>
               </div>
               <div>
@@ -693,7 +693,7 @@ const AboutPage = ({ onSelectTab }) => {
                 <span>Cities</span>
               </div>
               <div>
-                <strong>200+</strong>
+                <strong>450+</strong>
                 <span>Sites</span>
               </div>
             </div>

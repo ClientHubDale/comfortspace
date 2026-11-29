@@ -128,12 +128,12 @@ const ProjectsPage = ({ projects, onOpenProjectModal, onSelectTab, selectedCateg
 
             <div className="pgx-hero-stats">
               <div>
-                <strong>200+</strong>
+                <strong>450+</strong>
                 <span>Projects completed</span>
               </div>
               <div>
-                <strong>29+</strong>
-                <span>McDonald&apos;s outlets</span>
+                <strong>20+</strong>
+                <span>States covered</span>
               </div>
               <div>
                 <strong>{clients.length}</strong>
@@ -318,7 +318,7 @@ const ProjectsPage = ({ projects, onOpenProjectModal, onSelectTab, selectedCateg
         <div className="container">
           <div className="pgx-rollout">
             <div className="pgx-rollout-intro" data-reveal>
-              <span className="csx-tag">National QSR Partner</span>
+              <span className="csx-tag">QSR Partner</span>
               <h2 className="csx-head-title csx-head-sm">
                 {mcd.length} McDonald&apos;s outlets <span className="svx-serif">handed over.</span>
               </h2>

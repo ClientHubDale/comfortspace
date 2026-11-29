@@ -24,6 +24,10 @@ const TopBar = () => {
           <span className="top-bar-item">
             <i className="fa-regular fa-calendar-check"></i> Mon - Sat : 9:00 AM - 7:00 PM
           </span>
+          <span className="top-bar-sep">|</span>
+          <a href="/brochure.html" target="_blank" rel="noopener noreferrer" className="top-bar-link" style={{ color: '#EA580C', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <i className="fa-solid fa-file-pdf"></i> Corporate Brochure
+          </a>
         </div>
       </div>
     </div>
