@@ -2,8 +2,7 @@ import React from 'react';
 import { INITIAL_DATA } from '../../data/initialData';
 
 const company = INITIAL_DATA.company;
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
-const PDF_URL = `${API_BASE_URL}/company-pdf/file`;
+const PDF_URL = '/ComfortSpace-Company-Profile.pdf';
 
 const Footer = ({ onSelectTab }) => {
   return (
@@ -51,16 +50,6 @@ const Footer = ({ onSelectTab }) => {
               </li>
               <li>
                 <a href="#contact" onClick={(e) => { e.preventDefault(); onSelectTab('contact'); }}>Project Inquiry</a>
-              </li>
-              <li>
-                <a
-                  href="/brochure.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-                >
-                  <i className="fa-solid fa-file-pdf" style={{ color: 'var(--brand-orange)' }}></i> Corporate Brochure (Print / PDF)
-                </a>
               </li>
             </ul>
           </div>
@@ -142,14 +131,6 @@ const Footer = ({ onSelectTab }) => {
             &copy; {new Date().getFullYear()} Comfort Space Designs Pvt. Ltd. (Formerly Shivashakthi Comforts). All Rights Reserved.
           </div>
           <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-            <a
-              href={PDF_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: 'inherit', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
-            >
-              <i className="fa-solid fa-file-pdf" style={{ color: 'var(--brand-orange)' }}></i> Company Profile PDF
-            </a>
             <span>Privacy Policy</span>
             <span>Terms of Execution</span>
             <span>IGBC Green Policy</span>
