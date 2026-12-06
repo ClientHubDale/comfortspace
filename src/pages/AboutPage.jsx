@@ -113,7 +113,7 @@ const MILESTONES = [
 const LEADERSHIP = [
   {
     role: 'Managing Director',
-    name: 'D. Sridhar Rao',
+    name: 'Executive Leadership',
     expertise: 'Turnkey architecture & business development',
     experience: '25+ yrs',
     icon: 'fa-user-tie',
@@ -376,13 +376,6 @@ const AboutPage = ({ onSelectTab }) => {
               </span>
             ))}
           </p>
-          <div className="abx-signature" data-reveal>
-            <span className="abx-signature-mark">DSR</span>
-            <div>
-              <strong>D. Sridhar Rao</strong>
-              <small>Managing Director, Comfort Space Designs Pvt. Ltd.</small>
-            </div>
-          </div>
         </div>
       </section>
 
