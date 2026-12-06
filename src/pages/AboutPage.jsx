@@ -110,37 +110,6 @@ const MILESTONES = [
   },
 ];
 
-const LEADERSHIP = [
-  {
-    role: 'Managing Director',
-    name: 'Executive Leadership',
-    expertise: 'Turnkey architecture & business development',
-    experience: '25+ yrs',
-    icon: 'fa-user-tie',
-  },
-  {
-    role: 'Principal Civil Engineer',
-    name: 'Structural Engineering Lead',
-    expertise: 'RCC, façade engineering & site execution',
-    experience: '18+ yrs',
-    icon: 'fa-helmet-safety',
-  },
-  {
-    role: 'Chief Safety Officer',
-    name: 'QSR & HSE Compliance Head',
-    expertise: 'NBC compliance, fire & life safety systems',
-    experience: '15+ yrs',
-    icon: 'fa-shield-halved',
-  },
-  {
-    role: 'PMC & Client Relations',
-    name: 'Projects Management Lead',
-    expertise: 'BOQ, SLA governance & client coordination',
-    experience: '20+ yrs',
-    icon: 'fa-clipboard-check',
-  },
-];
-
 const SEALS = [
   { icon: 'fa-leaf', label: 'IGBC', sub: 'Founding Member' },
   { icon: 'fa-certificate', label: 'ISO 9001', sub: 'Quality Systems' },
@@ -573,48 +542,6 @@ const AboutPage = ({ onSelectTab }) => {
                 </button>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ====================================================================
-          8. LEADERSHIP — portrait panels
-          ==================================================================== */}
-      <section className="abx-section abx-tint" id="about-leadership">
-        <div className="container">
-          <div className="abx-head abx-head-split" data-reveal>
-            <div>
-              <span className="csx-tag">Leadership</span>
-              <h2 className="csx-head-title csx-head-sm">The people behind every handover</h2>
-            </div>
-            <p className="abx-head-note">
-              Every site has a dedicated Resident Engineer and a QA/QC supervisor.
-            </p>
-          </div>
-
-          <div className="abx-team">
-            {LEADERSHIP.map((l, idx) => (
-              <article
-                key={l.role}
-                className="abx-person"
-                data-reveal
-                style={{ '--reveal-delay': `${idx * 80}ms` }}
-                tabIndex={0}
-              >
-                <div className="abx-person-portrait">
-                  <i className={`fa-solid ${l.icon}`}></i>
-                  <span className="abx-person-exp">{l.experience}</span>
-                  <span className="abx-person-reveal">
-                    <small>Expertise</small>
-                    <strong>{l.expertise}</strong>
-                  </span>
-                </div>
-                <div className="abx-person-meta">
-                  <h3>{l.name}</h3>
-                  <span>{l.role}</span>
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </section>

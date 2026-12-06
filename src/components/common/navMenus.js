@@ -8,7 +8,6 @@ export const DROPDOWNS = {
       { icon: 'fa-thumbs-up',         label: 'Why Choose Us',            sub: 'Eight reasons brands build with us',     tab: 'about', section: 'about-why' },
       { icon: 'fa-industry',          label: 'Industries We Serve',      sub: 'QSR, banking, corporate & more',         tab: 'about', section: 'about-industries' },
       { icon: 'fa-timeline',          label: 'Our Journey',              sub: '2004 to today, milestone by milestone',  tab: 'about', section: 'about-journey' },
-      { icon: 'fa-users',             label: 'Leadership',               sub: 'The people behind every handover',       tab: 'about', section: 'about-leadership' },
       { icon: 'fa-leaf',              label: 'IGBC & Credentials',       sub: 'Founding Member & accreditations',       tab: 'about', section: 'about-credentials' },
       { icon: 'fa-map-location-dot',  label: 'Pan-India Presence',       sub: 'Executing across 7+ states',             tab: 'about', section: 'about-presence' },
     ],
